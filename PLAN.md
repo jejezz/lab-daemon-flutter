@@ -77,7 +77,7 @@ abstract class NetService {
 | 언어 | gen-l10n, ko 기준 + en 필수, 첫 커밋부터 ARB, `localeResolutionCallback` | UI·로그 문구 모두 ARB 키. 패킷 원문·파일명은 제외 |
 | 설정 | `AlertDialog`+좌측 섹션, "외형"(모드·색 구성·언어) 첫 섹션, 키 `theme_mode`/`theme_palette`/`app_locale`/`text_scale`, 앱 고유 `<기능>_<이름>` | 섹션: 외형 / 일반(NIC·권한·자동 시작) / DHCP / TFTP / FTP / 로그. 앱 바 `… 설정 \| 정보`, `Ctrl+,` |
 | 정보 창 | `showAppAboutDialog`, 버전 `package_info_plus`, 추가 라이선스 | `common/lib/about/` 복사 |
-| 글꼴 | SeoulNamsan 400/700/800 + 고정폭 | 로그·MAC/IP는 고정폭 |
+| 글꼴 | GowunDodum 400 + 고정폭 | 로그·MAC/IP는 고정폭 |
 | 아이콘 | `assets/icon/source_glyph.png` → `generate_icons.py` | Icons8 글리프 필요(없으면 임시 글리프 + 잔여 항목) |
 | 키보드 | 주요 기능 단축키, 우클릭 메뉴에 표기 | `Ctrl+Enter` 서비스 시작/중지(Space는 단추·입력칸과 겹쳐서 바꿨다), `Ctrl+R`/`F5` NIC 새로고침, `Del` 선택 Lease 해제, `Ctrl+Shift+Del` 전체 해제, `Ctrl+F` 로그 검색, `Ctrl+,` 설정, `F1`(도움말, 아직 없음) |
 | 오류/확인 | 스낵바+복사 액션, 되돌릴 수 없는 작업만 확인(기본 포커스 취소) | 포트 점유, 권한, 잘못된 입력 |
