@@ -69,4 +69,4 @@ PowerShell cmdlet은 10초 가까이 걸리고 `netsh` 일반 출력은 번역�
 
 ## 배포
 
-규약(`application-release-templates/conventions`)을 따릅니다: 태그 `vX.Y.Z`를 밀면 CI(`release.yml`)가 Windows 설치 프로그램(Inno Setup)을 만들어 GitHub Releases에 올립니다. 설치 프로그램은 관리자 권한으로 돌며 방화벽 인바운드 규칙을 넣고 지웁니다. 앱은 일반 권한으로 실행합니다.
+규약(`application-release-templates/conventions`)을 따릅니다: 태그 `vX.Y.Z`를 민 뒤 Windows(Git Bash)에서 `scripts/package.sh --upload vX.Y.Z`를 실행하면 설치 프로그램(Inno Setup)을 만들어 초안 GitHub Release에 올리고, `gh release edit vX.Y.Z --draft=false`로 게시합니다 (로컬 방식). 설치 프로그램은 관리자 권한으로 돌며 방화벽 인바운드 규칙을 넣고 지웁니다. 앱은 일반 권한으로 실행합니다.
