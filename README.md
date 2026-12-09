@@ -73,7 +73,7 @@ You need Flutter 3.47 with Windows desktop support (Visual Studio with the "Desk
 
 Architecture and decisions: [ARCHITECTURE.md](ARCHITECTURE.md) (Korean), plan: [PLAN.md](PLAN.md).
 
-Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z` — CI builds and publishes every platform. Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
+Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z`; running `gh workflow run release.yml --ref vX.Y.Z -f publish=true` on that tag (Daylight Taskbench does it) builds and publishes every platform. Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## Credits
 
