@@ -2,6 +2,8 @@
 https://github.com/jejezz/application-release-templates/tree/main/conventions
 규약을 따른다. 이 앱에 적용된 규약 버전: conventions-v1
 
+- 아이콘은 현재 서버 3단 그림 위에 도장이다(2026-12-18, 규약 icons.md의 "도장 방식"). `python3 tool/icon/make_labdaemon_icon.py`가 만든다. 소품 그림 원본은 `assets/icon/source_prop.png`(Icons8)이고 스크립트가 그 위에 도장을 붙여 `source_glyph.png`를 만든다. 판은 크림색 단색, Windows·Linux는 판 없이 모양만. 도장은 모든 앱이 같은 크기(마스터 1024px에서 388px)다. 손으로 고치지 않는다. `generate_icons.py`는 공통 파일 사본이라 건드리지 않는다. 고양이 원본·`cat.json`은 쓰지 않는다.
+
 # Lab Daemon
 
 DHCP, TFTP, FTP(이후 Syslog 등) 같은 랩용 네트워크 서비스를 한 앱에서 켜고 끄며 접속 현황과 로그를 실시간으로 보여주는 Windows 데스크톱 앱 (3CDaemon 유형). 보드 플래싱·랩 환경이 대상이다. 계획서는 `PLAN.md`.
