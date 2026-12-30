@@ -25,6 +25,7 @@ import 'update/update_scope.dart';
 import 'update/update_service.dart';
 import 'ui/home_screen.dart';
 import 'ui/log_format.dart';
+import 'window/title_bar_style.dart';
 import 'window/window_placement.dart';
 
 final bool _isDesktop =
@@ -131,14 +132,14 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    widget.settings.addListener(_syncWindowBrightness);
-    _syncWindowBrightness();
+    widget.settings.addListener(_syncTitleBar);
+    _syncTitleBar();
     widget.updates?.startAutomaticCheck(_navigatorKey);
   }
 
   @override
   void dispose() {
-    widget.settings.removeListener(_syncWindowBrightness);
+    widget.settings.removeListener(_syncTitleBar);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -152,9 +153,10 @@ class _AppState extends State<App> with WidgetsBindingObserver {
 
   // 앱에서 다크를 골라도 OS가 라이트면 제목 표시줄은 밝게 남는다 (theming.md §4).
   @override
-  void didChangePlatformBrightness() => _syncWindowBrightness();
+  void didChangePlatformBrightness() => _syncTitleBar();
 
-  void _syncWindowBrightness() {
+  /// 제목 표시줄의 밝기(theming.md §4)와 색(title-bar.md)을 앱 테마에 맞춘다.
+  void _syncTitleBar() {
     if (!_isDesktop || Platform.isLinux) return;
     final brightness = switch (widget.settings.themeMode) {
       ThemeMode.light => Brightness.light,
@@ -163,6 +165,10 @@ class _AppState extends State<App> with WidgetsBindingObserver {
         WidgetsBinding.instance.platformDispatcher.platformBrightness,
     };
     windowManager.setBrightness(brightness);
+    final palette = widget.settings.accentPalette;
+    applyTitleBarStyle(
+      brightness == Brightness.dark ? AppTheme.dark(palette: palette) : AppTheme.light(palette: palette),
+    );
   }
 
   void _showAbout() {
