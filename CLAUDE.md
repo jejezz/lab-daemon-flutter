@@ -43,3 +43,7 @@ DHCP, TFTP, FTP(이후 Syslog 등) 같은 랩용 네트워크 서비스를 한 �
 - `testWidgets` 안의 실제 소켓·파일 I/O와 서비스 `stop()`은 FakeAsync에서 멈추므로 `tester.runAsync`로 감싼다. 시험 끝에서 화면을 내리고(`pumpWidget(SizedBox)`) 서비스를 멈춰야 남은 타이머 오류가 없다.
 - `testWidgets`에서 실제 HTTP 요청을 보내려면 `HttpOverrides.global = null`로 flutter_test의 가짜 클라이언트(모든 요청에 400)를 꺼야 한다.
 - TFTP·FTP·HTTP는 실제 loopback 소켓으로 시험한다 (`test/support/tftp_client.dart`, `ftp_client.dart`). 시험의 FTP 패시브 범위는 49152 아래에서 고른다.
+
+## 제목 표시줄과 앱 바
+
+- 공통 규약 `conventions/title-bar.md` 적용(2026-12-30). OS가 그리는 제목 표시줄을 바로 아래 앱 바와 같은 색으로 잇고, 창 테두리는 구분선 색을 그 위에 섞어 그린다(`lib/window/title_bar_style.dart`, `windows/runner/title_bar.*`). 제목은 숨기고 첫 화면 앱 바에 아이콘과 앱 이름을 둔다(`lib/window/app_bar_title.dart`). `FocusTint`는 다시 넣지 않는다.

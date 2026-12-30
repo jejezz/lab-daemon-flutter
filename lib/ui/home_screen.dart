@@ -10,7 +10,7 @@ import '../settings/settings_dialog.dart';
 import '../state/controller.dart';
 import '../state/service_model.dart';
 import '../theme/app_theme.dart';
-import '../window/focus_tint.dart';
+import '../window/app_bar_title.dart';
 import 'actions.dart';
 import 'service_page.dart';
 import 'widgets/status_pill.dart';
@@ -36,8 +36,9 @@ class HomeScreen extends StatelessWidget {
       },
       child: Scaffold(
         appBar: AppBar(
-          flexibleSpace: const FocusTint(),
           title: Row(children: [
+            const AppBarIcon(),
+            const SizedBox(width: 10),
             const Text(AppIdentity.displayName),
             const SizedBox(width: AppSpacing.lg),
             Expanded(child: _ActiveEndpoints(controller: controller)),
